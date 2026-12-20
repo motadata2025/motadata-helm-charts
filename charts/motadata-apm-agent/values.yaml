@@ -1,7 +1,7 @@
 namespace: motadata-apm-agent-np
 
 image:
-  repository: motadata2026/motadata-apm-agent
+  repository: ghcr.io/motadata2025/motadata-apm-agent
   tag: 8.2.4
   pullPolicy: Always
 
@@ -17,6 +17,11 @@ env:
   postIntervalSeconds: "60"
   clusterName: "default"
   deployment: "kubernetes"
+
+# Namespaces the agent discovers apps in.
+#   []   (default) -> all namespaces, via a ClusterRole/ClusterRoleBinding
+#   [a,b]          -> only those namespaces, via a Role/RoleBinding in each one
+watchNamespaces: []
 
 tolerations: []
 

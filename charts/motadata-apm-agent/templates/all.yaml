@@ -9,36 +9,6 @@ metadata:
   name: motadata-apm-agent
   namespace: {{ .Values.namespace }}
 ---
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRole
-metadata:
-  name: motadata-apm-agent-role
-rules:
-  - apiGroups: [""]
-    resources: ["pods", "services", "namespaces","pods/exec"]
-    verbs: ["get", "list", "watch","create"]
-
-  - apiGroups: ["apps"]
-    resources: ["deployments", "replicasets", "statefulsets", "daemonsets"]
-    verbs: ["get", "list", "watch", "patch", "update"]
-
-  - apiGroups: ["batch"]
-    resources: ["jobs", "cronjobs"]
-    verbs: ["get", "list", "watch"]
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
-metadata:
-  name: motadata-apm-agent-binding
-subjects:
-  - kind: ServiceAccount
-    name: motadata-apm-agent
-    namespace: {{ .Values.namespace }}
-roleRef:
-  kind: ClusterRole
-  name: motadata-apm-agent-role
-  apiGroup: rbac.authorization.k8s.io
----
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -72,6 +42,9 @@ spec:
               value: "{{ .Values.env.clusterName }}"
             - name: DEPLOYMENT
               value: "{{ .Values.env.deployment }}"
+            # Empty = discover in all namespaces; otherwise only these namespaces
+            - name: WATCH_NAMESPACES
+              value: "{{ join "," .Values.watchNamespaces }}"
 ---
 apiVersion: v1
 kind: Service

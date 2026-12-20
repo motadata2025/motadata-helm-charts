@@ -1,0 +1,65 @@
+{{- if .Values.watchNamespaces }}
+{{- /* Restricted: a Role and RoleBinding in each watched namespace only */}}
+{{- range .Values.watchNamespaces }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: motadata-apm-agent
+  namespace: {{ . }}
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "pods/exec"]
+    verbs: ["get", "list", "watch", "create"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets", "statefulsets", "daemonsets"]
+    verbs: ["get", "list", "watch", "patch", "update"]
+  - apiGroups: ["batch"]
+    resources: ["jobs", "cronjobs"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: motadata-apm-agent
+  namespace: {{ . }}
+subjects:
+  - kind: ServiceAccount
+    name: motadata-apm-agent
+    namespace: {{ $.Values.namespace }}
+roleRef:
+  kind: Role
+  name: motadata-apm-agent
+  apiGroup: rbac.authorization.k8s.io
+{{- end }}
+{{- else }}
+{{- /* Default: cluster-wide read access to all namespaces */}}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: motadata-apm-agent-role
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "namespaces","pods/exec"]
+    verbs: ["get", "list", "watch","create"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets", "statefulsets", "daemonsets"]
+    verbs: ["get", "list", "watch", "patch", "update"]
+  - apiGroups: ["batch"]
+    resources: ["jobs", "cronjobs"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: motadata-apm-agent-binding
+subjects:
+  - kind: ServiceAccount
+    name: motadata-apm-agent
+    namespace: {{ .Values.namespace }}
+roleRef:
+  kind: ClusterRole
+  name: motadata-apm-agent-role
+  apiGroup: rbac.authorization.k8s.io
+{{- end }}
