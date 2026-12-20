@@ -2,7 +2,7 @@ namespace: motadata-apm-agent-np
 
 image:
   repository: ghcr.io/motadata2025/motadata-apm-agent
-  tag: 8.2.4
+  tag: 8.2.6
   pullPolicy: Always
 
 replicaCount: 1
