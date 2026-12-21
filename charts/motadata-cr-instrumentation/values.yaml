@@ -1,4 +1,8 @@
-namespace: motadata-cr
+# Namespace for the Instrumentation CR. Empty means the release namespace (--namespace).
+namespace: ""
+# Let the chart create the namespace. Leave false and use `helm --create-namespace`
+# (or kubectl) instead, so an existing namespace never hits Helm ownership errors.
+createNamespace: false
 
 clusterName: "dummy.name=dummy.value"
 collectorIp: "collectorIp=dummy.value"
