@@ -51,7 +51,7 @@ OBI is installed into the release namespace (`-n obi`). The APM agent creates an
 | `opentelemetry-ebpf-instrumentation.k8sCache.replicas` | Kubernetes metadata cache; `0` (default) disables it. Only worth enabling on large clusters |
 | `opentelemetry-ebpf-instrumentation.k8sCache.image.*` | Cache image, default `ghcr.io/motadata2025/opentelemetry-ebpf-k8s-cache:v0.13.0` |
 | `motadata-apm-agent.enabled` | Install the APM agent (default `true`) |
-| `motadata-apm-agent.image.*` | Agent image, default `motadata2026/motadata-apm-agent:8.2.4` (Docker Hub) |
+| `motadata-apm-agent.image.*` | Agent image, default `ghcr.io/motadata2025/motadata-apm-agent:8.2.4` |
 | `motadata-apm-agent.env.motadataServerUrl` | Motadata server ingest URL |
 | `motadata-apm-agent.env.clusterName` | Must equal `global.clusterName`; enforced at render time |
 

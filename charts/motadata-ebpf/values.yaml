@@ -56,7 +56,7 @@ motadata-apm-agent:
   enabled: true
 
   image:
-    repository: motadata2026/motadata-apm-agent
+    repository: ghcr.io/motadata2025/motadata-apm-agent
     tag: 8.2.4
 
   env:
